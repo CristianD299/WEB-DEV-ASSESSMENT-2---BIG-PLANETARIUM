@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Plan your visit to Big Planetarium in Bristol. Check opening times, get directions, and book a school or group session." />
+  <title>Plan Your Visit | Big Planetarium</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <a href="index.html" class="logo" aria-label="Big Planetarium – home">
+        <span class="logo-icon" aria-hidden="true">🪐</span>
+        <span class="logo-text">Big Planetarium</span>
+      </a>
+      <button
+        class="nav-toggle"
+        id="nav-toggle"
+        aria-controls="primary-nav"
+        aria-expanded="false"
+        aria-label="Open navigation menu"
+      >
+        <span class="burger" aria-hidden="true"></span>
+        <span class="burger" aria-hidden="true"></span>
+        <span class="burger" aria-hidden="true"></span>
+      </button>
+      <nav id="primary-nav" aria-label="Primary navigation">
+        <ul role="list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="planets.html">Our Planets</a></li>
+          <li><a href="visit.html" aria-current="page">Plan Your Visit</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <section class="page-hero" aria-labelledby="visit-heading">
+      <div class="container">
+        <h1 id="visit-heading">Plan Your Visit</h1>
+        <p class="hero-lead">
+          Come and experience space like never before. We welcome everyone — individuals, families,
+          school groups, and lifelong learners.
+        </p>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         PRACTICAL INFORMATION
+         ===================================================== -->
+    <section class="section info-section" aria-labelledby="info-heading">
+      <div class="container">
+        <h2 id="info-heading">Visitor Information</h2>
+        <div class="info-grid">
+
+          <!-- Opening hours -->
+          <div class="info-card">
+            <span class="info-icon" aria-hidden="true">🕐</span>
+            <h3>Opening Hours</h3>
+            <!-- WCAG 1.3.1 – use a proper table for tabular data -->
+            <table class="hours-table" aria-label="Opening hours by day">
+              <thead>
+                <tr>
+                  <th scope="col">Day</th>
+                  <th scope="col">Hours</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Monday – Friday</td><td>09:00 – 17:00</td></tr>
+                <tr><td>Saturday</td><td>10:00 – 18:00</td></tr>
+                <tr><td>Sunday</td><td>11:00 – 16:00</td></tr>
+                <tr><td>Bank Holidays</td><td>Closed</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Admission prices -->
+          <div class="info-card">
+            <span class="info-icon" aria-hidden="true">🎟️</span>
+            <h3>Admission Prices</h3>
+            <table class="hours-table" aria-label="Admission prices by visitor type">
+              <thead>
+                <tr>
+                  <th scope="col">Visitor type</th>
+                  <th scope="col">Price</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Adult (18+)</td><td>£12.00</td></tr>
+                <tr><td>Child (3–17)</td><td>£7.00</td></tr>
+                <tr><td>Under 3</td><td>Free</td></tr>
+                <tr><td>Concession / Student</td><td>£8.00</td></tr>
+                <tr><td>Family (2 adults + 2 children)</td><td>£32.00</td></tr>
+                <tr><td>School group (per pupil)</td><td>£5.00</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Getting here -->
+          <div class="info-card">
+            <span class="info-icon" aria-hidden="true">📍</span>
+            <h3>Getting Here</h3>
+            <address class="visit-address">
+              Big Planetarium<br />
+              1 Harbourside Way<br />
+              Bristol<br />
+              BS1 5DB
+            </address>
+            <ul class="transport-list" role="list">
+              <li><strong>By bus:</strong> Routes 1, 8, and 24 stop outside.</li>
+              <li><strong>By train:</strong> Bristol Temple Meads (15-min walk or short taxi).</li>
+              <li><strong>By car:</strong> Harbourside pay-and-display car parks nearby.</li>
+              <li><strong>By bike:</strong> Secure cycle parking at the entrance.</li>
+            </ul>
+          </div>
+
+          <!-- Accessibility at the venue -->
+          <div class="info-card">
+            <span class="info-icon" aria-hidden="true">♿</span>
+            <h3>Accessibility at the Venue</h3>
+            <ul role="list">
+              <li>Step-free access throughout</li>
+              <li>Accessible toilets on every floor</li>
+              <li>Audio description available for all shows</li>
+              <li>BSL-interpreted shows every Saturday at 14:00</li>
+              <li>Large-print guides available on request</li>
+              <li>Assistance dogs welcome</li>
+              <li>Quiet sessions every first Sunday of the month (reduced sensory stimulation)</li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         GALLERY
+         ===================================================== -->
+    <section class="section gallery-section" aria-labelledby="gallery-heading">
+      <div class="container">
+        <h2 id="gallery-heading">Inside the Planetarium</h2>
+        <div class="gallery-grid" role="list" aria-label="Photo gallery of the planetarium">
+          <figure role="listitem">
+            <img
+              src="images/dome.jpg"
+              alt="The inside of the Big Planetarium's domed theatre, with audience members sitting in reclining seats looking up at a projected star field on the curved ceiling."
+              width="400" height="300" loading="lazy"
+            />
+            <figcaption>Our 100-seat digital dome theatre</figcaption>
+          </figure>
+          <figure role="listitem">
+            <img
+              src="images/exhibit.jpg"
+              alt="A visitor using an interactive touchscreen exhibit showing a 3D model of the Solar System. The room is dimly lit with blue accent lighting."
+              width="400" height="300" loading="lazy"
+            />
+            <figcaption>Hands-on interactive exhibits</figcaption>
+          </figure>
+          <figure role="listitem">
+            <img
+              src="images/telescope.jpg"
+              alt="A large telescope in a well-lit room, mounted on a sturdy equatorial mount. A staff member stands nearby pointing upward."
+              width="400" height="300" loading="lazy"
+            />
+            <figcaption>Live telescope viewing on clear evenings</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         BOOKING / CONTACT FORM
+         WCAG 1.3.1 – labels programmatically linked to inputs
+         WCAG 3.3.1 – error identification
+         WCAG 3.3.2 – labels or instructions provided
+         WCAG 4.1.3 – status messages via aria-live
+         ===================================================== -->
+    <section class="section form-section" aria-labelledby="form-heading">
+      <div class="container">
+        <h2 id="form-heading">Book a Group Visit or Ask a Question</h2>
+        <p class="section-intro">
+          Want to bring a school group, book a private show, or simply ask us something?
+          Fill in the form below and we'll get back to you within two working days.
+        </p>
+
+        <!-- Live region for success / error announcements -->
+        <div
+          id="form-status"
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+          class="form-status"
+        ></div>
+
+        <form
+          id="contact-form"
+          class="contact-form"
+          novalidate
+          aria-labelledby="form-heading"
+        >
+          <!-- Name -->
+          <div class="form-group">
+            <label for="name">
+              Full name <span class="required" aria-label="required">*</span>
+            </label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              autocomplete="name"
+              required
+              aria-required="true"
+              aria-describedby="name-error"
+            />
+            <span class="field-error" id="name-error" role="alert" aria-live="assertive"></span>
+          </div>
+
+          <!-- Email -->
+          <div class="form-group">
+            <label for="email">
+              Email address <span class="required" aria-label="required">*</span>
+            </label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              autocomplete="email"
+              required
+              aria-required="true"
+              aria-describedby="email-hint email-error"
+            />
+            <span id="email-hint" class="field-hint">We'll use this to reply to you. We never share your details.</span>
+            <span class="field-error" id="email-error" role="alert" aria-live="assertive"></span>
+          </div>
+
+          <!-- Visit type -->
+          <div class="form-group">
+            <label for="visit-type">
+              Type of enquiry <span class="required" aria-label="required">*</span>
+            </label>
+            <select
+              id="visit-type"
+              name="visit-type"
+              required
+              aria-required="true"
+              aria-describedby="visit-type-error"
+            >
+              <option value="">— Please select —</option>
+              <option value="school">School visit</option>
+              <option value="group">Group booking (10+ people)</option>
+              <option value="private">Private show</option>
+              <option value="general">General question</option>
+            </select>
+            <span class="field-error" id="visit-type-error" role="alert" aria-live="assertive"></span>
+          </div>
+
+          <!-- Number of visitors -->
+          <div class="form-group">
+            <label for="visitors">Approximate number of visitors</label>
+            <input
+              type="number"
+              id="visitors"
+              name="visitors"
+              min="1"
+              max="500"
+              aria-describedby="visitors-hint"
+            />
+            <span id="visitors-hint" class="field-hint">Leave blank if you're not sure yet.</span>
+          </div>
+
+          <!-- Message -->
+          <div class="form-group">
+            <label for="message">
+              Your message <span class="required" aria-label="required">*</span>
+            </label>
+            <textarea
+              id="message"
+              name="message"
+              rows="5"
+              required
+              aria-required="true"
+              aria-describedby="message-error"
+              placeholder="Tell us about your visit or ask us anything…"
+            ></textarea>
+            <span class="field-error" id="message-error" role="alert" aria-live="assertive"></span>
+          </div>
+
+          <!-- Required fields note -->
+          <p class="required-note">
+            Fields marked <span class="required" aria-label="required">*</span> are required.
+          </p>
+
+          <button type="submit" class="btn btn-primary">
+            Send Message
+          </button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <p class="footer-brand"><span aria-hidden="true">🪐</span> Big Planetarium, Bristol</p>
+      <nav aria-label="Footer navigation">
+        <ul role="list" class="footer-nav">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="planets.html">Our Planets</a></li>
+          <li><a href="visit.html">Plan Your Visit</a></li>
+        </ul>
+      </nav>
+      <p class="footer-copy">© 2026 Big Planetarium. Educational content for everyone.</p>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

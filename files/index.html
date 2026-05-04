@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Big Planetarium – explore the Milky Way galaxy and all its planets. An educational space experience for everyone." />
+  <title>Big Planetarium | Explore the Milky Way</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Skip link target is in the body for keyboard users -->
+</head>
+<body>
+
+  <!-- =====================================================
+       SKIP NAVIGATION LINK (WCAG 2.4.1 – Bypass Blocks)
+       Allows keyboard/screen-reader users to jump past nav
+       ===================================================== -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- =====================================================
+       SITE HEADER & NAVIGATION
+       ===================================================== -->
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <!-- Logo / brand -->
+      <a href="index.html" class="logo" aria-label="Big Planetarium – home">
+        <span class="logo-icon" aria-hidden="true">🪐</span>
+        <span class="logo-text">Big Planetarium</span>
+      </a>
+
+      <!-- Mobile menu toggle (WCAG 4.1.2 – Name, Role, Value) -->
+      <button
+        class="nav-toggle"
+        id="nav-toggle"
+        aria-controls="primary-nav"
+        aria-expanded="false"
+        aria-label="Open navigation menu"
+      >
+        <span class="burger" aria-hidden="true"></span>
+        <span class="burger" aria-hidden="true"></span>
+        <span class="burger" aria-hidden="true"></span>
+      </button>
+
+      <!-- Primary navigation -->
+      <nav id="primary-nav" aria-label="Primary navigation">
+        <ul role="list">
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="planets.html">Our Planets</a></li>
+          <li><a href="visit.html">Plan Your Visit</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =====================================================
+       HERO SECTION
+       ===================================================== -->
+  <main id="main-content">
+    <section class="hero" aria-labelledby="hero-heading">
+      <!-- Decorative star canvas (hidden from screen readers) -->
+      <canvas id="star-canvas" aria-hidden="true"></canvas>
+
+      <div class="hero-content">
+        <p class="hero-eyebrow">Welcome to</p>
+        <h1 id="hero-heading">The Milky Way <br /><span class="accent">& Beyond</span></h1>
+        <p class="hero-lead">
+          Our galaxy is home to over 200 billion stars, countless worlds, and perhaps even other
+          forms of life. Dive in and discover what lies out there.
+        </p>
+        <div class="hero-cta">
+          <a href="planets.html" class="btn btn-primary">Explore the Planets</a>
+          <a href="visit.html" class="btn btn-secondary">Plan Your Visit</a>
+        </div>
+      </div>
+
+      <!-- Decorative planet illustration (alt="" so screen readers skip it) -->
+      <img
+        src="images/hero-galaxy.jpg"
+        alt=""
+        class="hero-bg-image"
+        aria-hidden="true"
+      />
+    </section>
+
+    <!-- =====================================================
+         ABOUT THE MILKY WAY
+         ===================================================== -->
+    <section class="section about" aria-labelledby="about-heading">
+      <div class="container">
+        <h2 id="about-heading">What Is the Milky Way?</h2>
+        <div class="about-grid">
+          <div class="about-text">
+            <p>
+              The <strong>Milky Way</strong> is a barred spiral galaxy roughly
+              <strong>100,000 light-years</strong> across. It is the galaxy that contains our
+              Solar System, along with at least 200 billion other stars — and likely trillions of
+              planets orbiting them.
+            </p>
+            <p>
+              From Earth, on a clear dark night, you can see the Milky Way as a faint, hazy band of
+              light stretching across the sky. That glow is the combined light of hundreds of
+              millions of distant stars — too far away to make out individually, but together
+              creating a breathtaking river of light.
+            </p>
+            <p>
+              At the very centre of our galaxy lies a <strong>supermassive black hole</strong>
+              called <em>Sagittarius A*</em>, with a mass of roughly four million times that of our
+              Sun. Despite its enormous gravitational pull, our Solar System sits safely about
+              26,000 light-years away in one of the galaxy's outer spiral arms.
+            </p>
+          </div>
+          <figure class="about-figure">
+            <img
+              src="images/milky_way.jpg"
+              alt="A long-exposure photograph of the Milky Way arching over a mountain landscape at night, showing dense clouds of stars and glowing nebulae"
+              width="600"
+              height="400"
+              loading="lazy"
+            />
+            <figcaption>
+              The Milky Way visible from a dark-sky site in the Scottish Highlands.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         FAST FACTS – accessible data cards
+         ===================================================== -->
+    <section class="section facts" aria-labelledby="facts-heading">
+      <div class="container">
+        <h2 id="facts-heading">Galaxy Fast Facts</h2>
+        <ul class="facts-grid" role="list">
+          <li class="fact-card">
+            <span class="fact-icon" aria-hidden="true">⭐</span>
+            <strong class="fact-number">200 billion+</strong>
+            <span class="fact-label">Stars in the Milky Way</span>
+          </li>
+          <li class="fact-card">
+            <span class="fact-icon" aria-hidden="true">🌍</span>
+            <strong class="fact-number">8</strong>
+            <span class="fact-label">Planets in our Solar System</span>
+          </li>
+          <li class="fact-card">
+            <span class="fact-icon" aria-hidden="true">💡</span>
+            <strong class="fact-number">100,000</strong>
+            <span class="fact-label">Light-years across</span>
+          </li>
+          <li class="fact-card">
+            <span class="fact-icon" aria-hidden="true">🕳️</span>
+            <strong class="fact-number">4 million ☀️</strong>
+            <span class="fact-label">Mass of Sagittarius A* (in solar masses)</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         VIDEO SECTION (WCAG 1.2.2 – Captions)
+         ===================================================== -->
+    <section class="section video-section" aria-labelledby="video-heading">
+      <div class="container">
+        <h2 id="video-heading">See the Galaxy in Motion</h2>
+        <p class="section-intro">
+          Watch this short NASA visualisation of the Milky Way and our place within it.
+        </p>
+        <!-- Embedded YouTube with cc_load_policy=1 to force captions on (WCAG 1.2.2) -->
+        <div class="video-wrapper" role="region" aria-label="NASA Milky Way visualisation video">
+          <iframe
+            src="https://www.youtube.com/embed/17jymDn0W6U?cc_load_policy=1&rel=0"
+            title="NASA visualisation of the Milky Way galaxy – our cosmic address (YouTube)"
+            width="800"
+            height="450"
+            allowfullscreen
+            loading="lazy"
+          ></iframe>
+        </div>
+        <p class="video-caption">
+          <em>Video: NASA's Goddard Space Flight Centre. Captions are available — press CC if not shown automatically.</em>
+        </p>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         PLANET TEASERS
+         ===================================================== -->
+    <section class="section teasers" aria-labelledby="teasers-heading">
+      <div class="container">
+        <h2 id="teasers-heading">Ready to Explore the Planets?</h2>
+        <p class="section-intro">
+          From the scorching surface of Mercury to the icy rings of Neptune, each planet in our
+          Solar System has its own extraordinary story to tell.
+        </p>
+        <a href="planets.html" class="btn btn-primary btn-large">
+          View All Planets
+          <span aria-hidden="true"> →</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================
+       FOOTER
+       ===================================================== -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <p class="footer-brand">
+        <span aria-hidden="true">🪐</span> Big Planetarium, Bristol
+      </p>
+      <nav aria-label="Footer navigation">
+        <ul role="list" class="footer-nav">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="planets.html">Our Planets</a></li>
+          <li><a href="visit.html">Plan Your Visit</a></li>
+        </ul>
+      </nav>
+      <p class="footer-copy">
+        © 2026 Big Planetarium. Educational content for everyone.
+      </p>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

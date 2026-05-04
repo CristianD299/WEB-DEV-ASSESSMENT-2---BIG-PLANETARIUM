@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Explore all eight planets of our Solar System – from Mercury to Neptune. Learn facts, see images and discover what makes each world unique." />
+  <title>Our Planets | Big Planetarium</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Skip link -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Header -->
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <a href="index.html" class="logo" aria-label="Big Planetarium – home">
+        <span class="logo-icon" aria-hidden="true">🪐</span>
+        <span class="logo-text">Big Planetarium</span>
+      </a>
+      <button
+        class="nav-toggle"
+        id="nav-toggle"
+        aria-controls="primary-nav"
+        aria-expanded="false"
+        aria-label="Open navigation menu"
+      >
+        <span class="burger" aria-hidden="true"></span>
+        <span class="burger" aria-hidden="true"></span>
+        <span class="burger" aria-hidden="true"></span>
+      </button>
+      <nav id="primary-nav" aria-label="Primary navigation">
+        <ul role="list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="planets.html" aria-current="page">Our Planets</a></li>
+          <li><a href="visit.html">Plan Your Visit</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- Page hero -->
+    <section class="page-hero" aria-labelledby="page-hero-heading">
+      <div class="container">
+        <h1 id="page-hero-heading">Our Solar System's Planets</h1>
+        <p class="hero-lead">
+          Eight extraordinary worlds, each one unique. Click any planet below to reveal the story behind it.
+        </p>
+      </div>
+    </section>
+    <div class="orrery-wrapper" aria-hidden="true"></div>
+
+    <!-- =====================================================
+         PLANET ACCORDION
+         WCAG 4.1.2  – proper button roles, aria-expanded
+         WCAG 1.3.1  – headings inside each panel
+         WCAG 2.1.1  – keyboard operable (Enter / Space)
+         ===================================================== -->
+    <section class="section planets-section" aria-labelledby="planets-heading">
+      <div class="container">
+        <h2 id="planets-heading" class="sr-only">Planet profiles</h2>
+
+        <div class="accordion" id="planet-accordion">
+
+          <!-- MERCURY -->
+          <div class="accordion-item" id="panel-mercury">
+            <h3>
+              <button
+                class="accordion-trigger"
+                aria-expanded="false"
+                aria-controls="mercury-content"
+                id="mercury-btn"
+              >
+                <span class="planet-dot mercury-dot" aria-hidden="true"></span>
+                Mercury
+                <span class="accordion-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div
+              id="mercury-content"
+              role="region"
+              aria-labelledby="mercury-btn"
+              class="accordion-panel"
+              hidden
+            >
+              <div class="planet-detail">
+                <figure class="planet-figure">
+                  <img
+                    src="images/mercury.jpg"
+                    alt="Mercury, the smallest planet in our Solar System, photographed by NASA's MESSENGER spacecraft. Its surface is heavily cratered and grey."
+                    width="400" height="400" loading="lazy"
+                  />
+                  <figcaption>Mercury photographed by NASA's MESSENGER spacecraft. <span class="img-credit">Image: NASA/JPL</span></figcaption>
+                </figure>
+                <div class="planet-info">
+                  <h4>The Speedy Innermost Planet</h4>
+                  <p>
+                    Mercury is the smallest planet and the closest to the Sun. Despite being so
+                    close to the Sun, it is <em>not</em> the hottest planet — that title goes to
+                    Venus because Mercury has no atmosphere to trap heat.
+                  </p>
+                  <p>
+                    A day on Mercury (one full rotation) lasts about 59 Earth days, but a year
+                    (one orbit of the Sun) lasts only 88 Earth days — meaning a Mercury day is
+                    longer than its year!
+                  </p>
+                  <dl class="planet-stats">
+                    <dt>Distance from Sun</dt><dd>57.9 million km</dd>
+                    <dt>Diameter</dt><dd>4,879 km</dd>
+                    <dt>Length of year</dt><dd>88 Earth days</dd>
+                    <dt>Moons</dt><dd>0</dd>
+                    <dt>Surface temperature</dt><dd>−180 °C to 430 °C</dd>
+                  </dl>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- VENUS -->
+          <div class="accordion-item" id="panel-venus">
+            <h3>
+              <button
+                class="accordion-trigger"
+                aria-expanded="false"
+                aria-controls="venus-content"
+                id="venus-btn"
+              >
+                <span class="planet-dot venus-dot" aria-hidden="true"></span>
+                Venus
+                <span class="accordion-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div
+              id="venus-content"
+              role="region"
+              aria-labelledby="venus-btn"
+              class="accordion-panel"
+              hidden
+            >
+              <div class="planet-detail">
+                <figure class="planet-figure">
+                  <img
+                    src="images/venus.jpg"
+                    alt="Venus seen from space. The planet is shrouded entirely in thick, swirling clouds of pale yellow and white."
+                    width="400" height="400" loading="lazy"
+                  />
+                  <figcaption>Venus shrouded in its thick sulphuric acid clouds. <span class="img-credit">Image: NASA</span></figcaption>
+                </figure>
+                <div class="planet-info">
+                  <h4>Earth's Scorching Twin</h4>
+                  <p>
+                    Venus is almost the same size as Earth, which is why it's sometimes called
+                    Earth's twin. But the similarity ends there. Its thick atmosphere of carbon
+                    dioxide creates a runaway greenhouse effect, making it the hottest planet
+                    in the Solar System with surface temperatures of about <strong>465 °C</strong>.
+                  </p>
+                  <p>
+                    Strangely, Venus rotates backwards compared to most planets, meaning the Sun
+                    rises in the west and sets in the east. It also rotates very slowly — one
+                    Venusian day is longer than its year.
+                  </p>
+                  <dl class="planet-stats">
+                    <dt>Distance from Sun</dt><dd>108.2 million km</dd>
+                    <dt>Diameter</dt><dd>12,104 km</dd>
+                    <dt>Length of year</dt><dd>225 Earth days</dd>
+                    <dt>Moons</dt><dd>0</dd>
+                    <dt>Surface temperature</dt><dd>~465 °C (constant)</dd>
+                  </dl>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- EARTH -->
+          <div class="accordion-item" id="panel-earth">
+            <h3>
+              <button
+                class="accordion-trigger"
+                aria-expanded="false"
+                aria-controls="earth-content"
+                id="earth-btn"
+              >
+                <span class="planet-dot earth-dot" aria-hidden="true"></span>
+                Earth
+                <span class="accordion-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div
+              id="earth-content"
+              role="region"
+              aria-labelledby="earth-btn"
+              class="accordion-panel"
+              hidden
+            >
+              <div class="planet-detail">
+                <figure class="planet-figure">
+                  <img
+                    src="images/earth.jpg"
+                    alt="The full disc of Earth photographed from space, showing blue oceans, white cloud swirls, and green and brown landmasses."
+                    width="400" height="400" loading="lazy"
+                  />
+                  <figcaption>Earth — the 'Blue Marble', photographed by NASA. <span class="img-credit">Image: NASA</span></figcaption>
+                </figure>
+                <div class="planet-info">
+                  <h4>Our Home Planet</h4>
+                  <p>
+                    Earth is the third planet from the Sun and the only planet known to support
+                    life. Its surface is approximately 71% water, and it is the densest planet in
+                    the Solar System.
+                  </p>
+                  <p>
+                    Earth has one large moon, which stabilises our axial tilt and drives the
+                    tides. Our planet's magnetic field also shields us from harmful solar radiation,
+                    making complex life possible.
+                  </p>
+                  <dl class="planet-stats">
+                    <dt>Distance from Sun</dt><dd>149.6 million km</dd>
+                    <dt>Diameter</dt><dd>12,742 km</dd>
+                    <dt>Length of year</dt><dd>365.25 days</dd>
+                    <dt>Moons</dt><dd>1 (The Moon)</dd>
+                    <dt>Surface temperature</dt><dd>−88 °C to 58 °C</dd>
+                  </dl>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- MARS -->
+          <div class="accordion-item" id="panel-mars">
+            <h3>
+              <button
+                class="accordion-trigger"
+                aria-expanded="false"
+                aria-controls="mars-content"
+                id="mars-btn"
+              >
+                <span class="planet-dot mars-dot" aria-hidden="true"></span>
+                Mars
+                <span class="accordion-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div
+              id="mars-content"
+              role="region"
+              aria-labelledby="mars-btn"
+              class="accordion-panel"
+              hidden
+            >
+              <div class="planet-detail">
+                <figure class="planet-figure">
+                  <img
+                    src="images/mars.jpg"
+                    alt="Mars photographed from orbit, showing its distinctive reddish-orange surface, polar ice caps, and a large volcanic plateau."
+                    width="400" height="400" loading="lazy"
+                  />
+                  <figcaption>Mars photographed by the Mars Reconnaissance Orbiter. <span class="img-credit">Image: NASA/JPL-Caltech</span></figcaption>
+                </figure>
+                <div class="planet-info">
+                  <h4>The Red Planet</h4>
+                  <p>
+                    Mars gets its distinctive red colour from iron oxide (rust) on its surface.
+                    It's about half the size of Earth, and it's the planet most similar to Earth
+                    in terms of day length — a Martian day is 24 hours and 37 minutes.
+                  </p>
+                  <p>
+                    Mars is home to <strong>Olympus Mons</strong>, the largest volcano in the
+                    Solar System (about 3 times the height of Mount Everest), and
+                    <strong>Valles Marineris</strong>, a canyon system that stretches for over
+                    4,000 km — as long as the United States is wide.
+                  </p>
+                  <dl class="planet-stats">
+                    <dt>Distance from Sun</dt><dd>227.9 million km</dd>
+                    <dt>Diameter</dt><dd>6,779 km</dd>
+                    <dt>Length of year</dt><dd>687 Earth days</dd>
+                    <dt>Moons</dt><dd>2 (Phobos and Deimos)</dd>
+                    <dt>Surface temperature</dt><dd>−125 °C to 20 °C</dd>
+                  </dl>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- JUPITER -->
+          <div class="accordion-item" id="panel-jupiter">
+            <h3>
+              <button
+                class="accordion-trigger"
+                aria-expanded="false"
+                aria-controls="jupiter-content"
+                id="jupiter-btn"
+              >
+                <span class="planet-dot jupiter-dot" aria-hidden="true"></span>
+                Jupiter
+                <span class="accordion-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div
+              id="jupiter-content"
+              role="region"
+              aria-labelledby="jupiter-btn"
+              class="accordion-panel"
+              hidden
+            >
+              <div class="planet-detail">
+                <figure class="planet-figure">
+                  <img
+                    src="images/jupiter.jpg"
+                    alt="Jupiter photographed by the Hubble Space Telescope, showing its swirling bands of orange, brown and white clouds, and the famous Great Red Spot storm."
+                    width="400" height="400" loading="lazy"
+                  />
+                  <figcaption>Jupiter and its Great Red Spot. <span class="img-credit">Image: NASA/ESA/Hubble</span></figcaption>
+                </figure>
+                <div class="planet-info">
+                  <h4>King of the Planets</h4>
+                  <p>
+                    Jupiter is by far the largest planet — more than twice the mass of all other
+                    planets combined. It is a gas giant with no solid surface. Its swirling bands
+                    of clouds are driven by fierce winds and powerful storms.
+                  </p>
+                  <p>
+                    The <strong>Great Red Spot</strong> is a giant storm that has been raging for
+                    at least 350 years. It's so large that two Earths could fit inside it. Jupiter
+                    also has at least 95 known moons, including four large 'Galilean moons'
+                    discovered by Galileo in 1610.
+                  </p>
+                  <dl class="planet-stats">
+                    <dt>Distance from Sun</dt><dd>778.5 million km</dd>
+                    <dt>Diameter</dt><dd>139,820 km</dd>
+                    <dt>Length of year</dt><dd>12 Earth years</dd>
+                    <dt>Moons</dt><dd>95 (known)</dd>
+                    <dt>Cloud-top temperature</dt><dd>−108 °C</dd>
+                  </dl>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SATURN -->
+          <div class="accordion-item" id="panel-saturn">
+            <h3>
+              <button
+                class="accordion-trigger"
+                aria-expanded="false"
+                aria-controls="saturn-content"
+                id="saturn-btn"
+              >
+                <span class="planet-dot saturn-dot" aria-hidden="true"></span>
+                Saturn
+                <span class="accordion-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div
+              id="saturn-content"
+              role="region"
+              aria-labelledby="saturn-btn"
+              class="accordion-panel"
+              hidden
+            >
+              <div class="planet-detail">
+                <figure class="planet-figure">
+                  <img
+                    src="images/saturn.jpg"
+                    alt="Saturn and its iconic ring system photographed by the Cassini spacecraft. The rings are vast and thin, made of ice and rock particles."
+                    width="400" height="400" loading="lazy"
+                  />
+                  <figcaption>Saturn and its rings, imaged by Cassini. <span class="img-credit">Image: NASA/JPL-Caltech</span></figcaption>
+                </figure>
+                <div class="planet-info">
+                  <h4>Lord of the Rings</h4>
+                  <p>
+                    Saturn is the sixth planet from the Sun and is famous for its stunning ring
+                    system, made up of billions of chunks of ice and rock ranging in size from a
+                    grain of sand to a house. The rings span up to 282,000 km in diameter but are
+                    only about 10 metres thick in places.
+                  </p>
+                  <p>
+                    Saturn is so light relative to its size that it would actually <em>float on
+                    water</em> if you could find an ocean big enough. It has 146 known moons,
+                    including Titan — which has a thick atmosphere and lakes of liquid methane.
+                  </p>
+                  <dl class="planet-stats">
+                    <dt>Distance from Sun</dt><dd>1.43 billion km</dd>
+                    <dt>Diameter</dt><dd>116,460 km</dd>
+                    <dt>Length of year</dt><dd>29.5 Earth years</dd>
+                    <dt>Moons</dt><dd>146 (known)</dd>
+                    <dt>Cloud-top temperature</dt><dd>−178 °C</dd>
+                  </dl>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- URANUS -->
+          <div class="accordion-item" id="panel-uranus">
+            <h3>
+              <button
+                class="accordion-trigger"
+                aria-expanded="false"
+                aria-controls="uranus-content"
+                id="uranus-btn"
+              >
+                <span class="planet-dot uranus-dot" aria-hidden="true"></span>
+                Uranus
+                <span class="accordion-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div
+              id="uranus-content"
+              role="region"
+              aria-labelledby="uranus-btn"
+              class="accordion-panel"
+              hidden
+            >
+              <div class="planet-detail">
+                <figure class="planet-figure">
+                  <img
+                    src="images/uranus.jpg"
+                    alt="Uranus photographed by Voyager 2. The planet appears as a featureless pale blue-green sphere with faint rings visible around it."
+                    width="400" height="400" loading="lazy"
+                  />
+                  <figcaption>Uranus photographed by Voyager 2. <span class="img-credit">Image: NASA/JPL</span></figcaption>
+                </figure>
+                <div class="planet-info">
+                  <h4>The Tilted Ice Giant</h4>
+                  <p>
+                    Uranus is an <em>ice giant</em> — its interior is mostly a slushy mixture of
+                    water, methane, and ammonia ices, unlike the gas giants Jupiter and Saturn.
+                    Its atmosphere contains methane gas, which absorbs red light and gives the
+                    planet its distinctive pale blue-green colour.
+                  </p>
+                  <p>
+                    Most bizarrely, Uranus is tilted on its side — its axial tilt is about
+                    98 degrees. This means it essentially rolls around the Sun on its side,
+                    leading to extreme seasons where each pole gets 42 years of continuous
+                    sunlight followed by 42 years of darkness.
+                  </p>
+                  <dl class="planet-stats">
+                    <dt>Distance from Sun</dt><dd>2.87 billion km</dd>
+                    <dt>Diameter</dt><dd>50,724 km</dd>
+                    <dt>Length of year</dt><dd>84 Earth years</dd>
+                    <dt>Moons</dt><dd>28 (known)</dd>
+                    <dt>Temperature</dt><dd>−224 °C</dd>
+                  </dl>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- NEPTUNE -->
+          <div class="accordion-item" id="panel-neptune">
+            <h3>
+              <button
+                class="accordion-trigger"
+                aria-expanded="false"
+                aria-controls="neptune-content"
+                id="neptune-btn"
+              >
+                <span class="planet-dot neptune-dot" aria-hidden="true"></span>
+                Neptune
+                <span class="accordion-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div
+              id="neptune-content"
+              role="region"
+              aria-labelledby="neptune-btn"
+              class="accordion-panel"
+              hidden
+            >
+              <div class="planet-detail">
+                <figure class="planet-figure">
+                  <img
+                    src="images/neptune.jpg"
+                    alt="Neptune photographed by Voyager 2. The planet is a deep cobalt blue with white wispy cloud streaks and a dark oval storm visible."
+                    width="400" height="400" loading="lazy"
+                  />
+                  <figcaption>Neptune, the furthest planet, imaged by Voyager 2. <span class="img-credit">Image: NASA/JPL</span></figcaption>
+                </figure>
+                <div class="planet-info">
+                  <h4>The Windy Blue Giant</h4>
+                  <p>
+                    Neptune is the farthest planet from the Sun and the windiest world in the
+                    Solar System. Supersonic winds of over 2,000 km/h blast through its deep
+                    blue atmosphere — strong enough to fling entire storm systems the size of
+                    Earth across the planet.
+                  </p>
+                  <p>
+                    Neptune was the first planet to be predicted mathematically before it was
+                    directly observed. Astronomers noticed Uranus was not orbiting quite as
+                    expected, and deduced that another planet's gravity must be pulling at it.
+                    Neptune was confirmed in 1846.
+                  </p>
+                  <dl class="planet-stats">
+                    <dt>Distance from Sun</dt><dd>4.5 billion km</dd>
+                    <dt>Diameter</dt><dd>49,244 km</dd>
+                    <dt>Length of year</dt><dd>165 Earth years</dd>
+                    <dt>Moons</dt><dd>16 (known)</dd>
+                    <dt>Temperature</dt><dd>−218 °C</dd>
+                  </dl>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- end accordion -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-inner">
+      <p class="footer-brand"><span aria-hidden="true">🪐</span> Big Planetarium, Bristol</p>
+      <nav aria-label="Footer navigation">
+        <ul role="list" class="footer-nav">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="planets.html">Our Planets</a></li>
+          <li><a href="visit.html">Plan Your Visit</a></li>
+        </ul>
+      </nav>
+      <p class="footer-copy">© 2026 Big Planetarium. Educational content for everyone.</p>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

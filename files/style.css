@@ -1,0 +1,1076 @@
+/* ================================================================
+   Big Planetarium – Main Stylesheet
+   Deep space aesthetic: dark navy/black background, gold accents,
+   crisp white text. All colour combinations meet WCAG AA contrast.
+   ================================================================ */
+
+/* ----------------------------------------------------------------
+   CSS CUSTOM PROPERTIES (Design Tokens)
+   ---------------------------------------------------------------- */
+:root {
+  /* Colours */
+  --color-bg:          #090d1a;   /* deep space black-blue */
+  --color-surface:     #111827;   /* card / panel backgrounds */
+  --color-surface-2:   #1c2a42;   /* slightly lighter surface */
+  --color-border:      #2a3a5c;
+  --color-text:        #e8eaf0;   /* main body text – high contrast on dark bg */
+  --color-text-muted:  #9ba8c0;   /* secondary text */
+  --color-heading:     #ffffff;
+  --color-accent:      #f5c842;   /* gold – used for highlights */
+  --color-accent-2:    #5e9cff;   /* blue – links / interactive */
+  --color-error:       #ff6b6b;
+  --color-success:     #6bcf7f;
+  --color-focus:       #f5c842;   /* visible focus ring colour */
+
+  /* Typography */
+  --font-display: 'Georgia', 'Times New Roman', serif;
+  --font-body:    system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono:    'Courier New', monospace;
+
+  /* Spacing scale */
+  --space-xs:  0.25rem;
+  --space-sm:  0.5rem;
+  --space-md:  1rem;
+  --space-lg:  2rem;
+  --space-xl:  4rem;
+  --space-2xl: 6rem;
+
+  /* Sizing */
+  --max-width: 1100px;
+  --radius:    0.5rem;
+  --radius-lg: 1rem;
+  --nav-height: 4rem;
+}
+
+/* ----------------------------------------------------------------
+   RESET & BASE
+   ---------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth; /* smooth anchor scrolling */
+}
+
+/* Respect user's motion preferences (WCAG 2.3.3 / 2.3 guidance) */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;     /* 17px – slightly larger for readability */
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: var(--color-accent-2);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--color-accent);
+  text-decoration-thickness: 2px;
+}
+
+/* ----------------------------------------------------------------
+   FOCUS STYLES (WCAG 2.4.7 – Focus Visible, WCAG 2.4.11 AA)
+   ---------------------------------------------------------------- */
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Remove default focus ring only when :focus-visible is shown */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* ----------------------------------------------------------------
+   SKIP LINK (WCAG 2.4.1 – Bypass Blocks)
+   ---------------------------------------------------------------- */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: var(--space-md);
+  background: var(--color-accent);
+  color: #000;
+  font-weight: 700;
+  padding: 0.6rem 1.2rem;
+  border-radius: var(--radius);
+  text-decoration: none;
+  z-index: 9999;
+  transition: top 0.2s;
+}
+
+.skip-link:focus {
+  top: var(--space-md);
+}
+
+/* ----------------------------------------------------------------
+   SCREEN-READER ONLY UTILITY
+   ---------------------------------------------------------------- */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ----------------------------------------------------------------
+   TYPOGRAPHY
+   ---------------------------------------------------------------- */
+h1, h2, h3, h4, h5 {
+  font-family: var(--font-display);
+  color: var(--color-heading);
+  line-height: 1.2;
+}
+
+h1 { font-size: clamp(2rem, 5vw, 3.5rem); margin-bottom: var(--space-md); }
+h2 { font-size: clamp(1.5rem, 3.5vw, 2.25rem); margin-bottom: var(--space-md); }
+h3 { font-size: 1.25rem; margin-bottom: var(--space-sm); }
+h4 { font-size: 1.125rem; margin-bottom: var(--space-sm); }
+
+p { margin-bottom: var(--space-md); max-width: 70ch; }
+
+strong { color: var(--color-heading); }
+
+/* ----------------------------------------------------------------
+   LAYOUT UTILITIES
+   ---------------------------------------------------------------- */
+.container {
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding-inline: var(--space-lg);
+}
+
+.section {
+  padding-block: var(--space-2xl);
+}
+
+.section-intro {
+  font-size: 1.125rem;
+  color: var(--color-text-muted);
+  max-width: 60ch;
+  margin-bottom: var(--space-xl);
+}
+
+/* ----------------------------------------------------------------
+   SITE HEADER & NAVIGATION
+   ---------------------------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(9, 13, 26, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--color-border);
+  height: var(--nav-height);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding-inline: var(--space-lg);
+  height: 100%;
+}
+
+/* Logo */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  text-decoration: none;
+  color: var(--color-heading);
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.logo:hover { color: var(--color-accent); }
+.logo-icon { font-size: 1.5rem; }
+
+/* Primary nav */
+#primary-nav ul {
+  display: flex;
+  list-style: none;
+  gap: var(--space-lg);
+}
+
+#primary-nav a {
+  color: var(--color-text);
+  text-decoration: none;
+  font-size: 0.95rem;
+  letter-spacing: 0.03em;
+  padding: 0.25rem 0;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+#primary-nav a:hover,
+#primary-nav a[aria-current="page"] {
+  color: var(--color-accent);
+  border-bottom-color: var(--color-accent);
+}
+
+/* Mobile nav toggle */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 1.75rem;
+  height: 1.25rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.burger {
+  display: block;
+  height: 2px;
+  background: var(--color-text);
+  border-radius: 1px;
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+/* ----------------------------------------------------------------
+   HERO (home page)
+   ---------------------------------------------------------------- */
+.hero {
+  position: relative;
+  min-height: calc(100vh - var(--nav-height));
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 30% 60%, #0d1f42 0%, var(--color-bg) 70%);
+}
+
+.hero-bg-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+#star-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding-inline: var(--space-lg);
+  padding-block: var(--space-xl);
+}
+
+.hero-eyebrow {
+  font-size: 0.9rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: var(--space-sm);
+}
+
+.hero h1 {
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  line-height: 1.1;
+  margin-bottom: var(--space-lg);
+}
+
+.accent {
+  color: var(--color-accent);
+}
+
+.hero-lead {
+  font-size: 1.2rem;
+  color: var(--color-text-muted);
+  max-width: 55ch;
+  margin-bottom: var(--space-xl);
+}
+
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+/* ----------------------------------------------------------------
+   PAGE HERO (inner pages)
+   ---------------------------------------------------------------- */
+.page-hero {
+  background: linear-gradient(135deg, #0d1f42 0%, var(--color-bg) 100%);
+  padding-block: var(--space-xl);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.page-hero .container { max-width: var(--max-width); }
+.page-hero h1 { margin-bottom: var(--space-md); }
+
+/* ----------------------------------------------------------------
+   BUTTONS (WCAG 1.4.3 – minimum 4.5:1 contrast)
+   ---------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.75rem 1.75rem;
+  border-radius: var(--radius);
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+  white-space: nowrap;
+}
+
+/* Primary: dark text on gold – high contrast (WCAG AA) */
+.btn-primary {
+  background: var(--color-accent);
+  color: #000;
+  border-color: var(--color-accent);
+}
+
+.btn-primary:hover {
+  background: #e0b230;
+  border-color: #e0b230;
+  color: #000;
+}
+
+/* Secondary: outlined */
+.btn-secondary {
+  background: transparent;
+  color: var(--color-text);
+  border-color: var(--color-text-muted);
+}
+
+.btn-secondary:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.btn-large {
+  padding: 1rem 2.5rem;
+  font-size: 1.1rem;
+}
+
+/* ----------------------------------------------------------------
+   ABOUT SECTION (home)
+   ---------------------------------------------------------------- */
+.about {
+  background: var(--color-surface);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+.about-text p:last-child { margin-bottom: 0; }
+
+.about-figure img {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  width: 100%;
+}
+
+figcaption {
+  margin-top: var(--space-sm);
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.img-credit {
+  display: block;
+  font-style: italic;
+}
+
+/* ----------------------------------------------------------------
+   FACTS SECTION
+   ---------------------------------------------------------------- */
+.facts {
+  background: var(--color-bg);
+}
+
+.facts-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-lg);
+}
+
+.fact-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  text-align: center;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.fact-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-accent);
+}
+
+.fact-icon {
+  font-size: 2.5rem;
+  display: block;
+  margin-bottom: var(--space-sm);
+}
+
+.fact-number {
+  display: block;
+  font-size: 1.75rem;
+  font-family: var(--font-display);
+  color: var(--color-accent);
+  margin-bottom: var(--space-xs);
+}
+
+.fact-label {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+/* ----------------------------------------------------------------
+   VIDEO SECTION
+   ---------------------------------------------------------------- */
+.video-section {
+  background: var(--color-surface);
+}
+
+.video-wrapper {
+  position: relative;
+  padding-bottom: 56.25%; /* 16:9 */
+  height: 0;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  max-width: 860px;
+  margin-bottom: var(--space-md);
+}
+
+.video-wrapper iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.video-caption {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+/* ----------------------------------------------------------------
+   TEASERS SECTION
+   ---------------------------------------------------------------- */
+.teasers {
+  background: radial-gradient(ellipse at 70% 40%, #0d1f42 0%, var(--color-bg) 70%);
+  text-align: center;
+}
+
+.teasers h2 { max-width: none; }
+.teasers .section-intro { margin-inline: auto; }
+
+/* ----------------------------------------------------------------
+   ORRERY (decorative CSS animation, planets.html)
+   ---------------------------------------------------------------- */
+.orrery-wrapper {
+  display: flex;
+  justify-content: center;
+  padding-block: var(--space-lg);
+  overflow: hidden;
+  background: var(--color-bg);
+}
+
+.orrery {
+  position: relative;
+  width: 360px;
+  height: 360px;
+}
+
+.sun {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff7a0, #f5c842 50%, #e07b00);
+  box-shadow: 0 0 30px 10px rgba(245, 200, 66, 0.5);
+}
+
+.orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transform-origin: center center;
+}
+
+/* Set orbit sizes */
+.orbit-1 { width: 70px;  height: 70px;  margin: -35px 0 0 -35px;  animation: orbit 3s linear infinite; }
+.orbit-2 { width: 110px; height: 110px; margin: -55px 0 0 -55px;  animation: orbit 6s linear infinite; }
+.orbit-3 { width: 155px; height: 155px; margin: -77.5px 0 0 -77.5px; animation: orbit 10s linear infinite; }
+.orbit-4 { width: 200px; height: 200px; margin: -100px 0 0 -100px; animation: orbit 16s linear infinite; }
+.orbit-5 { width: 260px; height: 260px; margin: -130px 0 0 -130px; animation: orbit 28s linear infinite; }
+.orbit-6 { width: 320px; height: 320px; margin: -160px 0 0 -160px; animation: orbit 50s linear infinite; }
+
+@keyframes orbit {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Planet dots on orbit rings */
+.planet {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  border-radius: 50%;
+  transform: translateX(-50%) translateY(-50%);
+}
+
+.mercury { width: 5px;  height: 5px;  background: #a8a8a8; }
+.venus   { width: 8px;  height: 8px;  background: #e8c77a; }
+.earth   { width: 9px;  height: 9px;  background: #3a9eff; }
+.mars    { width: 7px;  height: 7px;  background: #c1440e; }
+.jupiter { width: 18px; height: 18px; background: radial-gradient(circle, #e8a870, #c47240); }
+
+.saturn-wrap { position: relative; }
+.saturn  { width: 14px; height: 14px; background: #e8d090;
+           box-shadow: -8px 0 0 -3px rgba(232,208,144,0.5), 8px 0 0 -3px rgba(232,208,144,0.5); }
+
+/* ----------------------------------------------------------------
+   PLANET ACCORDION (planets.html)
+   ---------------------------------------------------------------- */
+.planets-section {
+  background: var(--color-bg);
+  padding-top: 0;
+}
+
+.accordion {
+  max-width: 860px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.accordion-item {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+/* The h3 wrapping the trigger inherits no display issues */
+.accordion-item h3 {
+  margin: 0;
+}
+
+/* Accordion trigger button */
+.accordion-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: 1.1rem 1.5rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 1.1rem;
+  font-family: var(--font-display);
+  color: var(--color-heading);
+  text-align: left;
+  transition: background 0.15s;
+}
+
+.accordion-trigger:hover {
+  background: var(--color-surface-2);
+}
+
+/* Chevron icon */
+.accordion-icon {
+  margin-left: auto;
+  display: inline-block;
+  width: 0.6em;
+  height: 0.6em;
+  border-right: 2px solid var(--color-text-muted);
+  border-bottom: 2px solid var(--color-text-muted);
+  transform: rotate(45deg);
+  transition: transform 0.25s;
+  flex-shrink: 0;
+}
+
+.accordion-trigger[aria-expanded="true"] .accordion-icon {
+  transform: rotate(-135deg);
+}
+
+/* Planet colour dots */
+.planet-dot {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.mercury-dot { background: #a8a8a8; }
+.venus-dot   { background: #e8c77a; }
+.earth-dot   { background: #3a9eff; }
+.mars-dot    { background: #c1440e; }
+.jupiter-dot { background: #c47240; }
+.saturn-dot  { background: #e8d090; }
+.uranus-dot  { background: #7de8e8; }
+.neptune-dot { background: #3f54ba; }
+
+/* Accordion panel */
+.accordion-panel {
+  padding: var(--space-lg) 1.5rem;
+  border-top: 1px solid var(--color-border);
+}
+
+/* Hidden panel: use the HTML hidden attribute + animation */
+.accordion-panel[hidden] {
+  display: none;
+}
+
+.planet-detail {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+.planet-figure img {
+  border-radius: var(--radius);
+  border: 1px solid var(--color-border);
+  width: 100%;
+}
+
+.planet-info h4 {
+  color: var(--color-accent);
+  margin-bottom: var(--space-md);
+}
+
+/* Definition list – planet stats */
+.planet-stats {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.3rem 1rem;
+  font-size: 0.9rem;
+  margin-top: var(--space-lg);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--color-border);
+}
+
+.planet-stats dt {
+  color: var(--color-text-muted);
+}
+
+.planet-stats dd {
+  font-weight: 600;
+  color: var(--color-heading);
+}
+
+/* ----------------------------------------------------------------
+   VISITOR INFO (visit.html)
+   ---------------------------------------------------------------- */
+.info-section { background: var(--color-surface); }
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-lg);
+}
+
+.info-card {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+}
+
+.info-icon {
+  font-size: 2rem;
+  display: block;
+  margin-bottom: var(--space-sm);
+}
+
+/* Accessible table for opening hours / prices */
+.hours-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  margin-top: var(--space-md);
+}
+
+.hours-table th {
+  text-align: left;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 2px solid var(--color-border);
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.hours-table td {
+  padding: 0.45rem 0.75rem;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text);
+}
+
+.hours-table tr:last-child td { border-bottom: none; }
+
+/* Address & transport */
+.visit-address {
+  font-style: normal;
+  line-height: 1.8;
+  margin-top: var(--space-md);
+  color: var(--color-text);
+}
+
+.transport-list {
+  list-style: none;
+  margin-top: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  font-size: 0.9rem;
+}
+
+/* ----------------------------------------------------------------
+   GALLERY
+   ---------------------------------------------------------------- */
+.gallery-section { background: var(--color-bg); }
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--space-lg);
+}
+
+.gallery-grid figure img {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  transition: opacity 0.2s;
+}
+
+.gallery-grid figure:hover img {
+  opacity: 0.85;
+}
+
+/* ----------------------------------------------------------------
+   CONTACT FORM (WCAG 1.3.1, 3.3.1, 3.3.2)
+   ---------------------------------------------------------------- */
+.form-section { background: var(--color-surface); }
+
+.contact-form {
+  max-width: 640px;
+  margin-top: var(--space-lg);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-lg);
+}
+
+.form-group label {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--color-heading);
+}
+
+/* Required asterisk */
+.required {
+  color: #ff6b6b;
+  font-weight: 700;
+  margin-left: 0.15em;
+}
+
+.required-note {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-lg);
+}
+
+/* Inputs, selects, textareas */
+.form-group input,
+.form-group select,
+.form-group textarea {
+  background: var(--color-bg);
+  color: var(--color-text);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 0.65rem 0.9rem;
+  font-size: 1rem;
+  font-family: var(--font-body);
+  transition: border-color 0.2s;
+  width: 100%;
+}
+
+.form-group input:hover,
+.form-group select:hover,
+.form-group textarea:hover {
+  border-color: var(--color-text-muted);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--color-focus);
+  outline: none; /* replaced by border highlight */
+  box-shadow: 0 0 0 3px rgba(245, 200, 66, 0.25);
+}
+
+/* Invalid state (WCAG 3.3.1) */
+.form-group input[aria-invalid="true"],
+.form-group select[aria-invalid="true"],
+.form-group textarea[aria-invalid="true"] {
+  border-color: var(--color-error);
+}
+
+/* Hint text */
+.field-hint {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+/* Error text */
+.field-error {
+  font-size: 0.875rem;
+  color: var(--color-error);
+  font-weight: 600;
+  min-height: 1.2em; /* prevent layout shift */
+}
+
+/* Form status banner */
+.form-status {
+  padding: 0;
+  border-radius: var(--radius);
+  font-weight: 600;
+  font-size: 1rem;
+  transition: padding 0.2s;
+}
+
+.form-status.success {
+  padding: 1rem var(--space-lg);
+  background: rgba(107, 207, 127, 0.15);
+  border: 2px solid var(--color-success);
+  color: var(--color-success);
+  margin-bottom: var(--space-lg);
+}
+
+.form-status.error {
+  padding: 1rem var(--space-lg);
+  background: rgba(255, 107, 107, 0.12);
+  border: 2px solid var(--color-error);
+  color: var(--color-error);
+  margin-bottom: var(--space-lg);
+}
+
+/* ----------------------------------------------------------------
+   SITE FOOTER
+   ---------------------------------------------------------------- */
+.site-footer {
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  padding-block: var(--space-xl);
+  margin-top: 0;
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  text-align: center;
+}
+
+.footer-brand {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--color-heading);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.footer-nav {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-lg);
+}
+
+.footer-nav a {
+  color: var(--color-text-muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.footer-nav a:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+
+.footer-copy {
+  font-size: 0.825rem;
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+/* ================================================================
+   RESPONSIVE DESIGN (WCAG 1.4.4 – Resize Text, 1.4.10 – Reflow)
+   ================================================================ */
+
+/* Tablet */
+@media (max-width: 900px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .planet-detail {
+    grid-template-columns: 1fr;
+  }
+
+  .planet-figure {
+    max-width: 280px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  :root {
+    --space-lg: 1.25rem;
+    --space-xl: 2.5rem;
+    --space-2xl: 3.5rem;
+  }
+
+  /* Show mobile nav toggle */
+  .nav-toggle {
+    display: flex;
+  }
+
+  /* Collapse nav off-screen by default */
+  #primary-nav {
+    position: fixed;
+    top: var(--nav-height);
+    left: 0;
+    right: 0;
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    padding: var(--space-lg);
+    transform: translateY(-110%);
+    transition: transform 0.25s ease;
+    z-index: 99;
+  }
+
+  #primary-nav.open {
+    transform: translateY(0);
+  }
+
+  #primary-nav ul {
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+
+  #primary-nav a {
+    font-size: 1.1rem;
+    padding: 0.5rem 0;
+    display: block;
+  }
+
+  .hero {
+    min-height: auto;
+    padding-block: var(--space-xl);
+  }
+
+  .hero h1 {
+    font-size: 2.25rem;
+  }
+
+  .hero-cta {
+    flex-direction: column;
+  }
+
+  .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .facts-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .accordion-trigger {
+    font-size: 1rem;
+    padding: 1rem;
+  }
+
+  .planet-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .planet-stats dt { margin-top: var(--space-sm); }
+  .planet-stats dd { margin-bottom: 0; }
+
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+}
